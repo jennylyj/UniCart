@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniCart - 大學分發志願一站式購物車系統</title>
+  <meta name="description" content="專為分科測驗設計的志願選填工具，整合歷年錄取分數、校系加權與課程地圖，提供即時風險評估與流暢拖曳排序功能。">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <i class="fa-solid fa-graduation-cap fa-2x" style="color: var(--color-primary-light);"></i>
+      <div>
+        <h1>UniCart</h1>
+        <p style="font-size: 0.75rem; color: var(--text-muted);">分科測驗志願選填購物車</p>
+      </div>
+      <span class="brand-badge">2026 版本</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btn-theme-info">
+        <i class="fa-solid fa-circle-info"></i> 系統說明
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Grid Container -->
+  <main class="main-container">
+    
+    <!-- Left Panel: Score Input & Department Explorer -->
+    <section class="content-area">
+      
+      <!-- User Score Input Card -->
+      <div class="score-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <i class="fa-solid fa-chart-simple"></i> 步驟 1：輸入您的學測與分科原始分數（1 - 60 級分）
+          </h2>
+          <div class="score-actions">
+            <button class="btn" id="btn-fill-high" title="自動填入高分群">
+              <i class="fa-solid fa-bolt" style="color: var(--color-accent);"></i> 頂大分數
+            </button>
+            <button class="btn" id="btn-fill-med" title="自動填入中分群">
+              <i class="fa-solid fa-bolt" style="color: var(--color-borderline);"></i> 中字輩分數
+            </button>
+            <button class="btn btn-danger" id="btn-clear-scores">
+              <i class="fa-solid fa-trash-can"></i> 清空
+            </button>
+          </div>
+        </div>
+        
+        <div class="scores-grid">
+          <div class="score-input-group">
+            <label for="score-chinese">國文 (學測)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-chinese" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-english">英文 (學測)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-english" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-mathA">數A (學測)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-mathA" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-mathB">數B (學測)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-mathB" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-mathA-ast">數甲 (分科)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-mathA-ast" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-physics">物理 (分科)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-physics" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-chemistry">化學 (分科)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-chemistry" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-biology">生物 (分科)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-biology" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-history">歷史 (分科)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-history" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-geography">地理 (分科)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-geography" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-civics">公民 (分科)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-civics" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-mathB-ast">數乙 (分科)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-mathB-ast" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-science">自然 (學測)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-science" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-society">社會 (學測)</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-society" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+          <div class="score-input-group">
+            <label for="score-art">術科</label>
+            <div class="score-input-wrapper">
+              <input type="number" id="score-art" class="score-input" min="0" max="60" placeholder="--">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explorer: Search & Filter Cards -->
+      <div class="explorer-header">
+        <h2 class="panel-title">
+          <i class="fa-solid fa-magnifying-glass"></i> 步驟 2：篩選校系並評估落點風險
+        </h2>
+      </div>
+
+      <div class="search-filter-card">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-dept" class="search-input" placeholder="搜尋學校或系所名稱... (例如: 臺灣大學 或 資訊)">
+        </div>
+        
+        <select id="filter-cluster" class="filter-select">
+          <option value="">所有學群</option>
+          <option value="不分系">不分系學群</option>
+          <option value="資訊">資訊學群</option>
+          <option value="工程">工程學群</option>
+          <option value="數理化">數理化學群</option>
+          <option value="地球與環境">地球與環境學群</option>
+          <option value="生命科學">生命科學學群</option>
+          <option value="生物資源">生物資源學群</option>
+          <option value="醫藥衛生">醫藥衛生學群</option>
+          <option value="建築與設計">建築與設計學群</option>
+          <option value="藝術">藝術學群</option>
+          <option value="社會與心理">社會與心理學群</option>
+          <option value="大眾傳播">大眾傳播學群</option>
+          <option value="外語">外語學群</option>
+          <option value="文史哲">文史哲學群</option>
+          <option value="教育">教育學群</option>
+          <option value="法政">法政學群</option>
+          <option value="管理">管理學群</option>
+          <option value="財經">財經學群</option>
+          <option value="遊憩與運動">遊憩與運動學群</option>
+        </select>
+        
+        <select id="filter-region" class="filter-select">
+          <option value="">所有地區</option>
+          <option value="北部">北部地區</option>
+          <option value="中部">中部地區</option>
+          <option value="南部">南部地區</option>
+          <option value="東部">東部地區</option>
+          <option value="離島">離島地區</option>
+        </select>
+        
+        <select id="filter-risk" class="filter-select">
+          <option value="">所有狀態</option>
+          <option value="safe">低於我分數 (綠底)</option>
+          <option value="borderline">高於我 0~10 級分 (粉紅底)</option>
+          <option value="incomplete">不符採計</option>
+        </select>
+      </div>
+
+      <!-- Department Grid -->
+      <div class="depts-grid" id="depts-grid">
+        <!-- JS generates cards here -->
+      </div>
+      
+    </section>
+
+    <!-- Right Panel: Wishlist Cart -->
+    <aside class="wishlist-sidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">
+          <i class="fa-solid fa-cart-shopping"></i> 志願購物車
+        </h2>
+        <span class="wishlist-count" id="wishlist-count">已選 0</span>
+      </div>
+
+      <!-- Wishlist Drag & Drop Items Container -->
+      <div class="wishlist-items-container" id="wishlist-items-container">
+        <!-- JS generates sortable items here -->
+        
+        <!-- Empty State -->
+        <div class="wishlist-empty" id="wishlist-empty">
+          <i class="fa-solid fa-cart-plus"></i>
+          <p>購物車空空如也</p>
+          <p style="font-size: 0.75rem;">請在左側點選 <i class="fa-solid fa-plus"></i> 加入志願清單，並拖曳調整志願序。</p>
+        </div>
+      </div>
+
+      <!-- Wishlist Stats & Action Summary -->
+      <div class="sidebar-footer" id="sidebar-footer" style="display: none;">
+        <div class="analysis-summary">
+          <div class="summary-title">志願組合分析</div>
+          <div class="summary-stats">
+            <div class="stat-item">
+              <span class="stat-num" id="stat-num-total" style="color: var(--text-main);">0</span>
+              <span class="stat-label">總志願</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="stat-num-safe" style="color: var(--color-safe);">0</span>
+              <span class="stat-label">綠底</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="stat-num-borderline" style="color: var(--color-borderline);">0</span>
+              <span class="stat-label">粉紅底</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; width: 100%;">
+          <button class="btn btn-primary" id="btn-export-wishlist" style="flex: 1;">
+            <i class="fa-solid fa-file-export"></i> 匯出志願清單
+          </button>
+          <button class="btn btn-danger" id="btn-clear-wishlist" style="width: 50px;" title="清空購物車">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Department Detail Dialog Modal -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">校系詳細資訊</h2>
+        <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-title">入學管道與加權比重</div>
+          <p id="modal-admission-weights" style="font-size: 0.9rem; font-weight: 500;"></p>
+        </div>
+        
+        <div>
+          <div class="modal-section-title">招生名額</div>
+          <p id="modal-quota" style="font-size: 0.9rem; font-weight: 500;"></p>
+        </div>
+
+        <div>
+          <div class="modal-section-title">四大核心必修課程簡介</div>
+          <div class="courses-list" id="modal-courses-list">
+            <!-- JS generates course items -->
+          </div>
+        </div>
+
+        <div>
+          <div class="modal-section-title">歷年最低錄取分數 (加權總分)</div>
+          <p id="modal-history-scores" style="font-size: 0.9rem; font-weight: 600;"></p>
+        </div>
+
+        <div class="modal-links">
+          <a href="#" target="_blank" class="btn" id="modal-link-website">
+            <i class="fa-solid fa-globe"></i> 系所官網
+          </a>
+          <a href="#" target="_blank" class="btn" id="modal-link-curriculum">
+            <i class="fa-solid fa-map"></i> 課程地圖
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Dialog Modal -->
+  <div class="modal-overlay" id="info-modal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2>UniCart 系統說明</h2>
+        <button class="modal-close" id="info-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="font-size: 0.9rem; line-height: 1.6;">
+        <p><strong>UniCart - 大學分發志願一站式購物車系統</strong> 是一個協助考生管理分科測驗選填志願的工具：</p>
+        <ul style="padding-left: 1.25rem; margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem;">
+          <li><strong>分數換算</strong>：系統會根據各校系採計科目及加權比重，即時計算您的加權分數。</li>
+          <li><strong>落點風險評估</strong>：以 114 年最低錄取分數為基準：
+            <ul style="padding-left: 1rem; margin-top: 0.25rem;">
+              <li><span style="color: var(--color-safe); font-weight: 700;">安全</span>：大於錄取分數 10 分以上。</li>
+              <li><span style="color: var(--color-borderline); font-weight: 700;">機會</span>：落於錄取分數 ±10 分內。</li>
+              <li><span style="color: var(--color-reach); font-weight: 700;">挑戰</span>：低於錄取分數 10 至 25 分。</li>
+              <li><span style="color: var(--color-unlikely); font-weight: 700;">困難</span>：低於錄取分數 25 分以上。</li>
+            </ul>
+          </li>
+          <li><strong>一站式購物車</strong>：點擊「加入購物車」將校系納入候選清單，並在右側欄直接進行<strong>拖曳排序（Drag & Drop）</strong>決定志願序。</li>
+        </ul>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">
+          * 聲明：本系統落點評估僅依歷年數據換算，分發結果仍受當年度考生成績分佈與選填趨勢影響，選填時請審慎評估。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript modules -->
+  <script src="data/departments.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
